@@ -16,3 +16,13 @@ services:
     ports:
       - "5672:5672"   # Porta de comunicação da aplicação
       - "15672:15672" # Porta do painel de administração web do RabbitMQ
+  minio:
+      image: minio/minio
+      container_name: youtube-minio
+      ports:
+        - "9000:9000" # Porta da API (onde o Java vai conectar)
+        - "9001:9001" # Porta do Painel de Controle (Navegador)
+      environment:
+        MINIO_ROOT_USER: admin # <-- Este é o seu login
+        MINIO_ROOT_PASSWORD: password123 # <-- Esta é a sua senha
+      command: server /data --console-address ":9001"
